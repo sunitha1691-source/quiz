@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 12 | File Handling Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --white: #ffffff;
+    --violet-light: #ede7f6;
+    --violet-mid: #b39ddb;
+    --violet: #7c3aed;
+    --violet-dark: #4c1d95;
+    --violet-deep: #2d1b69;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --danger: #ef4444;
+    --text-dark: #1a0a3e;
+    --text-mid: #3b1e7a;
+    --card-bg: rgba(255,255,255,0.97);
+    --shadow: 0 8px 40px rgba(124,58,237,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffffff 0%, #ede7f6 30%, #c4b5fd 60%, #7c3aed 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center;
+    padding: 48px 20px 30px;
+    position: relative;
+  }
+  header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--violet), var(--accent), var(--violet-dark), var(--accent2));
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--violet);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.4);
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: var(--violet-dark);
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(124,58,237,0.15);
+  }
+  header h1 span { color: var(--violet); }
+  header p {
+    margin-top: 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-mid);
+  }
+
+  /* ===== INTRO CARD ===== */
+  #intro-screen {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    padding: 0 16px;
+  }
+  .intro-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    border: 2.5px solid var(--violet-mid);
+    text-align: center;
+  }
+  .intro-card h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 10px;
+  }
+  .intro-card p {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #5b21b6;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .rules {
+    background: var(--violet-light);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .rules li {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 7px;
+    list-style: none;
+    padding-left: 24px;
+    position: relative;
+  }
+  .rules li::before {
+    content: '✦';
+    position: absolute; left: 0;
+    color: var(--violet);
+  }
+  .btn-start {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-dark) 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 44px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(124,58,237,0.45);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 1px;
+  }
+  .btn-start:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(124,58,237,0.55); }
+
+  /* ===== QUESTION BLOCKS GRID ===== */
+  #blocks-screen { display: none; max-width: 780px; margin: 0 auto; padding: 0 16px 40px; }
+  .blocks-title {
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 6px;
+  }
+  .blocks-sub {
+    text-align: center;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #6d28d9;
+    margin-bottom: 28px;
+  }
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    justify-items: center;
+    margin-bottom: 32px;
+  }
+  @media(max-width:500px) { .blocks-grid { grid-template-columns: repeat(5,1fr); gap: 8px; } }
+  .q-block {
+    width: 90px; height: 90px;
+    background: var(--card-bg);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--violet);
+    border: 3px solid var(--violet-mid);
+    box-shadow: 0 4px 18px rgba(124,58,237,0.12);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    user-select: none;
+  }
+  .q-block:hover:not(.done):not(.locked) {
+    background: var(--violet);
+    color: #fff;
+    border-color: var(--violet-dark);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(124,58,237,0.38);
+  }
+  .q-block .block-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .q-block.done-correct { background: #dcfce7; border-color: var(--accent2); color: var(--accent2); cursor: default; }
+  .q-block.done-wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); cursor: default; }
+  .q-block.done-skipped { background: #fef9c3; border-color: var(--accent); color: #b45309; cursor: default; }
+  .q-block.active-block {
+    background: var(--violet); color: #fff;
+    border-color: var(--violet-dark);
+    box-shadow: 0 0 0 4px rgba(124,58,237,0.3);
+    animation: pulse-block 1.2s infinite;
+  }
+  @keyframes pulse-block {
+    0%,100% { box-shadow: 0 0 0 4px rgba(124,58,237,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(124,58,237,0.1); }
+  }
+  .submit-all-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(245,158,11,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+  .submit-all-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,158,11,0.5); }
+
+  /* ===== QUESTION MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(44,10,80,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 36px 32px 28px;
+    max-width: 580px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(124,58,237,0.35);
+    border: 3px solid var(--violet-mid);
+    animation: modalIn 0.3s ease;
+    position: relative;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(0.88) translateY(30px); }
+    to { opacity:1; transform:scale(1) translateY(0); }
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .q-num-badge {
+    background: var(--violet);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  /* Timer */
+  .timer-wrap {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .timer-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: conic-gradient(var(--violet) var(--prog, 100%), #e5e7eb var(--prog, 100%));
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: --prog 1s linear;
+  }
+  .timer-circle::before {
+    content: '';
+    position: absolute;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .timer-num {
+    position: relative; z-index: 2;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--violet);
+  }
+  .timer-num.warn { color: var(--danger); }
+  .modal-q {
+    font-size: 1.13rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+    line-height: 1.55;
+  }
+  .options-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--violet-light);
+    border: 2.5px solid #c4b5fd;
+    border-radius: 13px;
+    padding: 13px 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+    width: 100%;
+    font-family: 'Nunito', sans-serif;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: var(--violet);
+    color: #fff;
+    border-color: var(--violet-dark);
+    transform: translateX(4px);
+  }
+  .option-btn .opt-letter {
+    width: 30px; height: 30px;
+    background: var(--violet);
+    color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.88rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: background 0.18s;
+  }
+  .option-btn:hover:not(:disabled) .opt-letter { background: rgba(255,255,255,0.25); }
+  .option-btn.selected { background: var(--violet); color: #fff; border-color: var(--violet-dark); }
+  .option-btn.selected .opt-letter { background: rgba(255,255,255,0.22); }
+  .option-btn.correct-ans { background: #dcfce7 !important; color: #166534 !important; border-color: var(--accent2) !important; }
+  .option-btn.wrong-ans { background: #fee2e2 !important; color: #991b1b !important; border-color: var(--danger) !important; }
+  .option-btn.correct-ans .opt-letter { background: var(--accent2) !important; color: #fff !important; }
+  .option-btn.wrong-ans .opt-letter { background: var(--danger) !important; color: #fff !important; }
+  .modal-footer { display: flex; justify-content: flex-end; margin-top: 20px; gap: 10px; }
+  .btn-skip, .btn-confirm {
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.15s;
+  }
+  .btn-skip { background: #f3e8ff; color: var(--violet); }
+  .btn-skip:hover { transform: translateY(-2px); }
+  .btn-confirm {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-dark) 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+  }
+  .btn-confirm:hover { transform: translateY(-2px); }
+  .btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-close-modal {
+    background: none; border: none; font-size: 1.4rem;
+    color: #a78bfa; cursor: pointer; line-height: 1;
+    padding: 2px 6px; border-radius: 6px;
+    transition: color 0.15s;
+  }
+  .btn-close-modal:hover { color: var(--violet-dark); }
+
+  /* ===== RESULT SCREEN ===== */
+  #result-screen { display: none; max-width: 820px; margin: 0 auto; padding: 0 16px 60px; }
+  .result-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .result-header h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 4px;
+  }
+  .result-header p { font-size: 1rem; font-weight: 700; color: #6d28d9; }
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media(max-width:520px) { .score-cards { grid-template-columns: 1fr; } }
+  .score-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2.5px solid;
+  }
+  .score-card.correct { border-color: var(--accent2); }
+  .score-card.wrong { border-color: var(--danger); }
+  .score-card.unatt { border-color: var(--accent); }
+  .score-card .sc-icon { font-size: 2.2rem; margin-bottom: 6px; }
+  .score-card .sc-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-card.correct .sc-num { color: var(--accent2); }
+  .score-card.wrong .sc-num { color: var(--danger); }
+  .score-card.unatt .sc-num { color: #d97706; }
+  .score-card .sc-label { font-size: 0.92rem; font-weight: 800; color: var(--text-mid); }
+
+  /* Pie chart */
+  .chart-section {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 2.5px solid var(--violet-mid);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .chart-section h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 18px;
+  }
+  #resultChart { max-width: 300px; margin: 0 auto; }
+
+  /* Q&A explanations */
+  .explanations { margin-bottom: 32px; }
+  .explanations h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .exp-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 22px 22px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 18px rgba(124,58,237,0.1);
+    border-left: 5px solid;
+  }
+  .exp-card.c-correct { border-color: var(--accent2); }
+  .exp-card.c-wrong { border-color: var(--danger); }
+  .exp-card.c-skipped { border-color: var(--accent); }
+  .exp-card .exp-q {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+  .exp-card .exp-q span {
+    display: inline-block;
+    background: var(--violet);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 2px 9px;
+    border-radius: 8px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .exp-ans-row {
+    display: flex; flex-wrap: wrap; gap: 8px 16px;
+    margin-bottom: 8px;
+    font-size: 0.93rem;
+    font-weight: 700;
+  }
+  .tag-correct-ans { color: #166534; }
+  .tag-user-ans { color: #991b1b; }
+  .tag-skipped-ans { color: #92400e; }
+  .exp-text {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #4b2d87;
+    background: #f5f3ff;
+    border-radius: 10px;
+    padding: 10px 13px;
+    line-height: 1.55;
+  }
+
+  /* AI Trends */
+  .ai-trends {
+    background: linear-gradient(135deg, var(--violet-dark) 0%, #2d1b69 100%);
+    border-radius: 22px;
+    padding: 30px;
+    color: #fff;
+    box-shadow: 0 8px 36px rgba(76,29,149,0.45);
+    margin-bottom: 30px;
+  }
+  .ai-trends h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #e9d5ff;
+    text-align: center;
+  }
+  .trend-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .trend-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    width: 40px; text-align: center;
+  }
+  .trend-body {}
+  .trend-title {
+    font-size: 1rem; font-weight: 800; color: #f0e6ff;
+    margin-bottom: 3px;
+  }
+  .trend-desc { font-size: 0.89rem; font-weight: 700; color: #c4b5fd; line-height: 1.5; }
+
+  /* Retry btn */
+  .btn-retry {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-dark) 100%);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(124,58,237,0.4);
+    letter-spacing: 1px;
+    transition: transform 0.15s;
+  }
+  .btn-retry:hover { transform: translateY(-3px); }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: #e5e7eb; border-radius: 8px;
+    height: 8px; margin-bottom: 28px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet) 0%, var(--accent) 100%);
+    border-radius: 8px;
+    transition: width 0.4s;
+  }
+
+  /* Floating decorations */
+  .deco { pointer-events: none; position: fixed; opacity: 0.07; font-size: 5rem; user-select: none; z-index: 0; }
+  .deco1 { top: 8%; left: 3%; }
+  .deco2 { top: 22%; right: 4%; }
+  .deco3 { bottom: 15%; left: 5%; }
+  .deco4 { bottom: 8%; right: 3%; }
+</style>
+</head>
+<body>
+
+<!-- Decorative BG -->
+<div class="deco deco1">📁</div>
+<div class="deco deco2">💾</div>
+<div class="deco deco3">🐍</div>
+<div class="deco deco4">📄</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">CBSE Class 12 • Computer Science</div>
+  <h1>Python <span>File Handling</span> Quiz</h1>
+  <p>Text Files — Basic Concepts for Beginners</p>
+</header>
+
+<!-- INTRO SCREEN -->
+<div id="intro-screen">
+  <div class="intro-card">
+    <h2>🎯 Ready to Test Your Knowledge?</h2>
+    <p>10 questions covering open/close, file modes, human-readable formats, and more. Each question has a 120-second timer. Good luck!</p>
+    <ul class="rules">
+      <li>10 MCQ questions on Python Text File Handling</li>
+      <li>⏱ 120 seconds per question — answer before time runs out!</li>
+      <li>Click a numbered block to attempt that question</li>
+      <li>Skip & come back or lock in your answer</li>
+      <li>Press <strong>Submit All</strong> to see detailed results</li>
+    </ul>
+    <button class="btn-start" onclick="startQuiz()">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- BLOCKS SCREEN -->
+<div id="blocks-screen">
+  <div class="blocks-title">📦 Select a Question Block</div>
+  <div class="blocks-sub">Click any block to attempt that question. Completed blocks are colour-coded.</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="blocks-grid" id="blocksGrid"></div>
+  <button class="submit-all-btn" onclick="submitAll()">🏁 Submit All & See Results</button>
+</div>
+
+<!-- QUESTION MODAL -->
+<div class="modal-overlay" id="questionModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="q-num-badge" id="modalQNum">Q1 / 10</span>
+      <div class="timer-wrap">
+        <div class="timer-circle" id="timerCircle" style="--prog:100%">
+          <span class="timer-num" id="timerNum">120</span>
+        </div>
+      </div>
+      <button class="btn-close-modal" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-q" id="modalQ"></div>
+    <ul class="options-list" id="optionsList"></ul>
+    <div class="modal-footer">
+      <button class="btn-skip" onclick="skipQuestion()">⏭ Skip</button>
+      <button class="btn-confirm" id="confirmBtn" onclick="confirmAnswer()" disabled>✔ Lock Answer</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen">
+  <div class="result-header">
+    <h2>🎉 Quiz Results</h2>
+    <p id="resultSubtitle"></p>
+  </div>
+  <div class="score-cards">
+    <div class="score-card correct">
+      <div class="sc-icon">✅</div>
+      <div class="sc-num" id="resCorrect">0</div>
+      <div class="sc-label">Correct</div>
+    </div>
+    <div class="score-card wrong">
+      <div class="sc-icon">❌</div>
+      <div class="sc-num" id="resWrong">0</div>
+      <div class="sc-label">Wrong</div>
+    </div>
+    <div class="score-card unatt">
+      <div class="sc-icon">⏭</div>
+      <div class="sc-num" id="resUnatt">0</div>
+      <div class="sc-label">Unattempted</div>
+    </div>
+  </div>
+
+  <!-- Pie Chart -->
+  <div class="chart-section">
+    <h3>📊 Performance Overview</h3>
+    <canvas id="resultChart"></canvas>
+  </div>
+
+  <!-- Explanations -->
+  <div class="explanations">
+    <h3>📖 Detailed Explanations</h3>
+    <div id="expContainer"></div>
+  </div>
+
+  <!-- AI Trends -->
+  <div class="ai-trends">
+    <h3>🤖 5 Exciting Recent AI Trends You Should Know!</h3>
+    <div class="trend-item">
+      <div class="trend-icon">🧠</div>
+      <div class="trend-body">
+        <div class="trend-title">1. Multimodal AI (GPT-4o, Gemini 1.5)</div>
+        <div class="trend-desc">AI models now understand and generate text, images, audio, and video together — opening doors for smarter assistants that can "see", "hear", and "read" simultaneously.</div>
+      </div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-icon">⚡</div>
+      <div class="trend-body">
+        <div class="trend-title">2. Small Language Models (SLMs) on Devices</div>
+        <div class="trend-desc">Tiny but powerful AI models (Phi-3, Llama 3) now run directly on your phone or laptop — no internet needed! Perfect for privacy-first applications.</div>
+      </div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-icon">🤝</div>
+      <div class="trend-body">
+        <div class="trend-title">3. AI Agents & Autonomous Workflows</div>
+        <div class="trend-desc">AI agents can now browse the web, write code, run it, and fix bugs — all on their own! Companies are building "agentic" AI that completes multi-step tasks automatically.</div>
+      </div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-icon">🎨</div>
+      <div class="trend-body">
+        <div class="trend-title">4. AI-Generated Videos (Sora, Runway Gen-3)</div>
+        <div class="trend-desc">Type a sentence and get a cinema-quality video. AI video generation reached Hollywood-grade quality in 2024–2025, changing filmmaking, education, and advertising forever.</div>
+      </div>
+    </div>
+    <div class="trend-item">
+      <div class="trend-icon">🔐</div>
+      <div class="trend-body">
+        <div class="trend-title">5. AI Safety & Responsible AI Regulations</div>
+        <div class="trend-desc">Governments worldwide (EU AI Act, India's DPDP) are creating laws for safe AI. "Explainable AI" — where AI explains its decisions — is now a top research priority globally.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-retry" onclick="restartQuiz()">🔄 Retry Quiz</button>
+</div>
+
+<script>
+// ===================== QUESTIONS DATA =====================
+const questions = [
+  {
+    q: "Q1. Which function is used to open a file in Python?",
+    options: ["openfile()", "open()", "fileopen()", "start()"],
+    correct: 1,
+    explanation: "Python uses the built-in open() function to open a file. Syntax: open('filename', 'mode'). It returns a file object used for further operations."
+  },
+  {
+    q: "Q2. What is the default mode when you open a file using open('data.txt') in Python?",
+    options: ["'w' (write)", "'a' (append)", "'r' (read)", "'x' (create)"],
+    correct: 2,
+    explanation: "If no mode is specified, Python opens the file in 'r' (read) mode by default. The file must exist; otherwise a FileNotFoundError is raised."
+  },
+  {
+    q: "Q3. Which of the following modes is used to open a text file for WRITING (overwrites existing content)?",
+    options: ["'r'", "'a'", "'w'", "'rb'"],
+    correct: 2,
+    explanation: "'w' mode opens the file for writing. If the file exists, it CLEARS all existing content first. If the file doesn't exist, it creates a new one."
+  },
+  {
+    q: "Q4. Text files in Python store data in which format?",
+    options: ["Binary (0s and 1s only)", "Encrypted format", "Human-readable characters (ASCII/Unicode)", "Compressed ZIP format"],
+    correct: 2,
+    explanation: "Text files store data as human-readable characters using ASCII or Unicode encoding. You can open them in Notepad and read them directly — unlike binary files."
+  },
+  {
+    q: "Q5. Which method is used to CLOSE a file object 'f' in Python?",
+    options: ["f.end()", "f.stop()", "f.terminate()", "f.close()"],
+    correct: 3,
+    explanation: "f.close() closes the file and releases the OS resources held by it. Always close files after use to prevent data loss or file corruption."
+  },
+  {
+    q: "Q6. What does the 'a' mode do when opening a text file?",
+    options: ["Reads the file from the beginning", "Overwrites existing content", "Appends new data at the END without deleting existing content", "Creates a new binary file"],
+    correct: 2,
+    explanation: "'a' (append) mode opens the file and moves the cursor to the END. New data is added after existing content. If the file doesn't exist, it creates one."
+  },
+  {
+    q: "Q7. Which method reads the ENTIRE content of a text file as a single string?",
+    options: ["f.readline()", "f.readlines()", "f.read()", "f.getall()"],
+    correct: 2,
+    explanation: "f.read() reads and returns the complete file content as one string. f.readline() reads one line; f.readlines() returns a list of all lines."
+  },
+  {
+    q: "Q8. What is the correct way to open a file safely using Python so it closes automatically?",
+    options: [
+      "open('file.txt') as f: f.read()",
+      "with open('file.txt', 'r') as f: data = f.read()",
+      "file.open('file.txt'); file.close()",
+      "try: open('file.txt') except: pass"
+    ],
+    correct: 1,
+    explanation: "The 'with' statement (context manager) automatically closes the file when the block ends — even if an error occurs. It's the safest and most Pythonic way to handle files."
+  },
+  {
+    q: "Q9. Which of the following is NOT a valid mode for opening a text file in Python?",
+    options: ["'r'", "'w'", "'a'", "'t+'"],
+    correct: 3,
+    explanation: "'t+' is NOT a valid mode. Valid text modes include: 'r', 'w', 'a', 'r+', 'w+', 'a+'. The 't' prefix (for text) is implicit; 'r+' means read+write."
+  },
+  {
+    q: "Q10. What happens if you try to open a file in 'r' mode but the file does NOT exist?",
+    options: [
+      "Python creates a new empty file automatically",
+      "Python returns None without any error",
+      "Python raises a FileNotFoundError",
+      "Python opens a blank file in memory"
+    ],
+    correct: 2,
+    explanation: "If the file doesn't exist and you use 'r' mode, Python raises FileNotFoundError. Use 'w' or 'a' mode to create a new file if it doesn't exist."
+  }
+];
+
+// ===================== STATE =====================
+let userAnswers = new Array(10).fill(null); // null=unattempted, number=chosen index, -1=skipped
+let currentQ = null;
+let timerInterval = null;
+let timeLeft = 120;
+
+// ===================== START =====================
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('blocks-screen').style.display = 'block';
+  renderBlocks();
+}
+
+function renderBlocks() {
+  const grid = document.getElementById('blocksGrid');
+  grid.innerHTML = '';
+  let answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progressBar').style.width = (answered / 10 * 100) + '%';
+  questions.forEach((q, i) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    if (userAnswers[i] === null) {
+      // unattempted
+    } else if (userAnswers[i] === -1) {
+      block.classList.add('done-skipped');
+    } else if (userAnswers[i] === questions[i].correct) {
+      block.classList.add('done-correct');
+    } else {
+      block.classList.add('done-wrong');
+    }
+    block.innerHTML = `${i + 1}<div class="block-label">Q${i+1}</div>`;
+    block.onclick = () => openQuestion(i);
+    grid.appendChild(block);
+  });
+}
+
+// ===================== OPEN QUESTION =====================
+function openQuestion(idx) {
+  currentQ = idx;
+  const q = questions[idx];
+  document.getElementById('modalQNum').textContent = `Q${idx + 1} / 10`;
+  document.getElementById('modalQ').textContent = q.q;
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, oi) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[oi]}</span> ${opt}`;
+    btn.onclick = () => selectOption(oi);
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  document.getElementById('confirmBtn').disabled = true;
+  document.querySelector('.modal-overlay').classList.add('show');
+  startTimer();
+}
+
+let selectedOption = null;
+
+function selectOption(oi) {
+  selectedOption = oi;
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === oi);
+  });
+  document.getElementById('confirmBtn').disabled = false;
+}
+
+function confirmAnswer() {
+  if (selectedOption === null) return;
+  clearInterval(timerInterval);
+  userAnswers[currentQ] = selectedOption;
+  showFeedback(currentQ, selectedOption);
+  setTimeout(() => {
+    closeModal();
+    renderBlocks();
+  }, 1200);
+}
+
+function skipQuestion() {
+  clearInterval(timerInterval);
+  userAnswers[currentQ] = -1;
+  closeModal();
+  renderBlocks();
+}
+
+function showFeedback(idx, chosen) {
+  const q = questions[idx];
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct-ans');
+    else if (i === chosen && chosen !== q.correct) btn.classList.add('wrong-ans');
+  });
+  document.getElementById('confirmBtn').disabled = true;
+  document.querySelector('.btn-skip').disabled = true;
+}
+
+function closeModal() {
+  clearInterval(timerInterval);
+  selectedOption = null;
+  document.querySelector('.modal-overlay').classList.remove('show');
+}
+
+// ===================== TIMER =====================
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = 120;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      userAnswers[currentQ] = -1; // auto-skip on timeout
+      closeModal();
+      renderBlocks();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const num = document.getElementById('timerNum');
+  const circle = document.getElementById('timerCircle');
+  num.textContent = timeLeft;
+  const pct = (timeLeft / 120) * 100;
+  circle.style.background = `conic-gradient(${timeLeft <= 20 ? '#ef4444' : 'var(--violet)'} ${pct}%, #e5e7eb ${pct}%)`;
+  num.className = 'timer-num' + (timeLeft <= 20 ? ' warn' : '');
+}
+
+// ===================== SUBMIT ALL =====================
+function submitAll() {
+  clearInterval(timerInterval);
+  closeModal();
+  document.getElementById('blocks-screen').style.display = 'none';
+  showResults();
+}
+
+// ===================== RESULTS =====================
+function showResults() {
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('result-screen').scrollIntoView({ behavior: 'smooth' });
+
+  let correct = 0, wrong = 0, unatt = 0;
+  questions.forEach((q, i) => {
+    const ans = userAnswers[i];
+    if (ans === null || ans === -1) unatt++;
+    else if (ans === q.correct) correct++;
+    else wrong++;
+  });
+
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = wrong;
+  document.getElementById('resUnatt').textContent = unatt;
+
+  const pct = Math.round((correct / 10) * 100);
+  let emoji = pct >= 80 ? '🏆 Excellent!' : pct >= 60 ? '👍 Good Job!' : pct >= 40 ? '📚 Keep Practising!' : '💪 Try Again!';
+  document.getElementById('resultSubtitle').textContent = `You scored ${correct}/10 (${pct}%) — ${emoji}`;
+
+  // Pie chart
+  const ctx = document.getElementById('resultChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Correct ✅', 'Wrong ❌', 'Unattempted ⏭'],
+      datasets: [{
+        data: [correct, wrong, unatt],
+        backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+        borderColor: ['#fff', '#fff', '#fff'],
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { font: { size: 13, weight: '700', family: 'Nunito' }, padding: 16 }
+        }
+      }
+    }
+  });
+
+  // Explanations
+  const container = document.getElementById('expContainer');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const ans = userAnswers[i];
+    let status, statusClass;
+    if (ans === null || ans === -1) { status = 'skipped'; statusClass = 'c-skipped'; }
+    else if (ans === q.correct) { status = 'correct'; statusClass = 'c-correct'; }
+    else { status = 'wrong'; statusClass = 'c-wrong'; }
+
+    const card = document.createElement('div');
+    card.className = `exp-card ${statusClass}`;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const correctAnsText = `${letters[q.correct]}) ${q.options[q.correct]}`;
+    let userAnsHTML = '';
+    if (ans === null || ans === -1) {
+      userAnsHTML = `<span class="tag-skipped-ans">⏭ Unattempted/Skipped</span>`;
+    } else if (ans === q.correct) {
+      userAnsHTML = `<span class="tag-correct-ans">✅ Your Answer: ${letters[ans]}) ${q.options[ans]} (Correct!)</span>`;
+    } else {
+      userAnsHTML = `<span class="tag-user-ans">❌ Your Answer: ${letters[ans]}) ${q.options[ans]}</span>`;
+    }
+
+    card.innerHTML = `
+      <div class="exp-q"><span>Q${i+1}</span>${q.q.replace(/^Q\d+\. /, '')}</div>
+      <div class="exp-ans-row">
+        <span class="tag-correct-ans">✔ Correct: ${correctAnsText}</span>
+        ${userAnsHTML}
+      </div>
+      <div class="exp-text">💡 ${q.explanation}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ===================== RESTART =====================
+function restartQuiz() {
+  userAnswers = new Array(10).fill(null);
+  currentQ = null;
+  selectedOption = null;
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('blocks-screen').style.display = 'block';
+  renderBlocks();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
